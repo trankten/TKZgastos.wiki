@@ -1,20 +1,8 @@
 Cambiar pagina inicial del mes actual al mes anterior: (Gracias Rober)
 
 ```php
- if (isset($_GET['nav']) && $_GET['nav'] === 'prev') {
--    $startObj->modify('-1 month');
--    $endObj->modify('-1 month');
-+    $startObj->modify( 'first day of previous month' );
-+    $endObj->modify( 'last day of previous month' );
-     $fechaInicio = $startObj->format('Y-m-d');
-     $fechaFin = $endObj->format('Y-m-d');
- }
- if (isset($_GET['nav']) && $_GET['nav'] === 'next') {
--    $startObj->modify('+1 month');
--    $endObj->modify('+1 month');
-+    $startObj->modify( 'first day of next month' );
-+    $endObj->modify( 'last day of next month' );
-     $fechaInicio = $startObj->format('Y-m-d');
-     $fechaFin = $endObj->format('Y-m-d');
- }
+-$fechaInicio = isset($_GET['fecha_inicio']) ? $_GET['fecha_inicio'] : date('Y-m-01');
+-$fechaFin = isset($_GET['fecha_fin']) ? $_GET['fecha_fin'] : $ultimaFecha;
++$fechaInicio = isset($_GET['fecha_inicio']) ? $_GET['fecha_inicio'] : date('Y-m-d', strtotime('last day of previous month'));
++$fechaFin = isset($_GET['fecha_fin']) ? $_GET['fecha_fin'] : date('Y-m-d', strtotime('first day of previous month'));
 ```
